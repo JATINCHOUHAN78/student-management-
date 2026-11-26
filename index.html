@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Information Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-mark">S</div>
+      <h1>Welcome back</h1><p class="muted">Sign in to Student Information System</p>
+      <form id="loginForm">
+        <label>Email address</label><input id="email" type="email" value="admin@demo.com" required>
+        <label>Password</label><input id="password" type="password" value="admin123" required>
+        <button class="primary full">Sign in</button>
+      </form>
+      <p class="hint">Demo login: admin@demo.com / admin123</p>
+    </div>
+  </div>
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">S</span><div><b>CampusHub</b><small>STUDENT PORTAL</small></div></div>
+      <div class="nav-label">MAIN MENU</div>
+      <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-page="students">♙ <span>Students</span></button>
+      <button class="nav" data-page="attendance">▣ <span>Attendance</span></button>
+      <button class="nav" data-page="fees">₹ <span>Fee Management</span></button>
+      <button class="nav" data-page="results">▤ <span>Results</span></button>
+      <div class="sidebar-bottom"><div class="avatar">AD</div><div><b>Administrator</b><small>Super Admin</small></div><button id="logout" title="Log out">↪</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">UIT-RGPV • BHOPAL</div><h2 id="pageTitle">Dashboard</h2></div><div class="top-actions"><span class="date" id="today"></span><div class="avatar">AD</div></div></header>
+      <section id="dashboardPage" class="page">
+        <div class="welcome"><div><h2>Good morning, Administrator 👋</h2><p>Here’s what’s happening with your institution today.</p></div><button class="primary" onclick="openStudentModal()">＋ Add New Student</button></div>
+        <div class="stats">
+          <div class="stat-card"><div class="stat-icon purple">♙</div><span>Total Students</span><strong id="totalStudents">0</strong><small class="positive">↑ Active student records</small></div>
+          <div class="stat-card"><div class="stat-icon green">▣</div><span>Present Today</span><strong id="presentCount">0</strong><small>Attendance marked today</small></div>
+          <div class="stat-card"><div class="stat-icon orange">₹</div><span>Fees Collected</span><strong id="feesCollected">₹0</strong><small>Recorded payments</small></div>
+          <div class="stat-card"><div class="stat-icon blue">▤</div><span>Average Result</span><strong id="avgResult">—</strong><small>Based on entered results</small></div>
+        </div>
+        <div class="content-grid">
+          <div class="panel"><div class="panel-head"><div><h3>Recent Students</h3><p>Recently added student records</p></div><button class="text-btn" onclick="showPage('students')">View all →</button></div><div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>COURSE</th><th>YEAR</th><th>STATUS</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+          <div class="panel quick"><h3>Quick Actions</h3><p>Common tasks at your fingertips</p><button onclick="openStudentModal()">＋ <span><b>Add Student</b><small>Create a new student profile</small></span> ›</button><button onclick="showPage('attendance')">▣ <span><b>Mark Attendance</b><small>Manage daily attendance</small></span> ›</button><button onclick="showPage('results')">▤ <span><b>Enter Results</b><small>Update academic performance</small></span> ›</button></div>
+        </div>
+      </section>
+      <section id="studentsPage" class="page hidden">
+        <div class="page-tools"><div><h3>All Students</h3><p>Manage student information and records</p></div><button class="primary" onclick="openStudentModal()">＋ Add Student</button></div>
+        <div class="panel"><div class="filters"><input id="studentSearch" placeholder="Search by name, roll number or email..."><select id="courseFilter"><option value="">All Courses</option><option>B.Tech</option><option>MCA</option><option>MBA</option><option>BBA</option><option>BCA</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>ROLL NO.</th><th>STUDENT NAME</th><th>EMAIL</th><th>COURSE</th><th>YEAR</th><th>PHONE</th><th>ACTIONS</th></tr></thead><tbody id="studentRows"></tbody></table></div><div id="studentEmpty" class="empty hidden">No students found. Add your first student.</div>
+        </div>
+      </section>
+      <section id="attendancePage" class="page hidden"><div class="page-tools"><div><h3>Attendance Management</h3><p>Mark daily attendance for registered students</p></div><input type="date" id="attendanceDate"></div><div class="panel"><div class="table-scroll"><table><thead><tr><th>ROLL NO.</th><th>STUDENT</th><th>COURSE</th><th>ATTENDANCE</th></tr></thead><tbody id="attendanceRows"></tbody></table></div><button class="primary save-btn" onclick="saveAttendance()">Save Attendance</button></div></section>
+      <section id="feesPage" class="page hidden"><div class="page-tools"><div><h3>Fee Management</h3><p>Record and review student fee payments</p></div><button class="primary" onclick="openFeeModal()">＋ Record Payment</button></div><div class="panel"><div class="table-scroll"><table><thead><tr><th>DATE</th><th>STUDENT</th><th>ROLL NO.</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="feeRows"></tbody></table></div><div id="feeEmpty" class="empty hidden">No fee payments recorded yet.</div></div></section>
+      <section id="resultsPage" class="page hidden"><div class="page-tools"><div><h3>Academic Results</h3><p>Record and view student examination results</p></div><button class="primary" onclick="openResultModal()">＋ Add Result</button></div><div class="panel"><div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>ROLL NO.</th><th>SUBJECT</th><th>MARKS</th><th>GRADE</th></tr></thead><tbody id="resultRows"></tbody></table></div><div id="resultEmpty" class="empty hidden">No results available yet.</div></div></section>
+    </main>
+  </div>
+  <div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle">Add Student</h3><button onclick="closeModal()">✕</button></div><form id="modalForm"></form></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body></html>
